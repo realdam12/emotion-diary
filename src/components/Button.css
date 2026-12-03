@@ -1,17 +1,4 @@
-.Button {
-    background-color: rgb(236, 236,236);
-    cursor: pointer;
-    border: none;
-    padding:10px 20px;
-    font-size: 18px;
-    white-space: nowrap;
-    border-radius: 5px;
-}
-.Button.POSITIVE {
-    background-color: rgb(100,201,100);
-    color: #fff;
-}
-.Button.NEGATIVE {
-    color: #fff;
-    background-color: rgb(253,86,95);
-}
+.Button { border: 0; background: #edeef3; color: #332d43; padding: 10px 15px; border-radius: 8px; white-space: nowrap; }
+.Button.POSITIVE { background: #8b0e0e; color: white; }
+.Button.NEGATIVE { background: #fce6e8; color: #a02b40; }
+.Button:hover { filter: brightness(.96); }

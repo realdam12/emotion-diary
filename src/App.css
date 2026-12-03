@@ -1,0 +1,11 @@
+.App { max-width: 660px; min-height: 100vh; margin: 0 auto; background: white; padding: 28px 24px; box-shadow: 0 0 25px #31264b0d; }
+.brand { display: flex; flex-direction: column; gap: 5px; padding-bottom: 22px; border-bottom: 1px solid #e9e9f3; }
+.brand span { font-weight: 800; font-size: 28px; letter-spacing: -1px; }
+.brand small, .empty { color: #777184; }
+.empty { text-align: center; padding: 36px 0; }
+.rating { color: #c98200; letter-spacing: 2px; font-size: 19px; }
+.movie-detail { padding: 22px 0; }
+.detail-icon { display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 12px; padding: 30px; font-size: 44px; }
+.detail-icon small { font-size: 17px; }
+.movie-detail h2 { margin-top: 30px; font-size: 19px; }
+.review { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; background: #f5f3fa; border-radius: 10px; padding: 18px; }

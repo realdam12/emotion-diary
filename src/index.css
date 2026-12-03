@@ -1,20 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap');
-
-body * {
-    font-family: 'Nanum Pen Script', cursive;
-}
-html,
-body {
-    margin: 0;
-    width: 100%
-}
-
-#root {
-    background-color: white;
-    max-width: 600px;
-    margin: auto;
-    min-height: 100vh;
-    height: 100%;
-    box-shadow: rgba(100, 100, 100, 0.2) 0px 0px 29px 0px;
-    padding: 20px;
-}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f1f7; color: #24243a; font-family: system-ui, 'Malgun Gothic', sans-serif; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #7a0f0f; outline-offset: 2px; }
