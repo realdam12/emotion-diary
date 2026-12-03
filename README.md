@@ -1,1 +1,1 @@
-# emotion-dirary
+# emotion-diary
