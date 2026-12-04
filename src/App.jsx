@@ -62,7 +62,7 @@ const reducer = (state, action) => {
 
 function App() {
   const [data, dispatch] = useReducer(reducer, []);
-  const idRef = useRef(3);
+  const idRef = useRef(4);
 
   const [isDataLoaded, setIsDataLoaded] = useState(false);
 
