@@ -1,6 +1,7 @@
 import React from 'react'
 import './EmotionItem.css'
-import { getEmotionImage } from '../util/getEmotionimage'
+import { getEmotionImage } from '../util/getEmotionImage'
+
 const EmotionItem = ({ emotionId, emotionName, isSelected, onClick }) => {
     return (
         <div

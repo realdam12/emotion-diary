@@ -1,14 +1,33 @@
-import { useParams } from 'react-router-dom';
-
+import React from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import Header from '../components/Header'
+import Button from '../components/Button'
+import Viewer from '../components/Viewer'
+import useDiary from '../hooks/useDiary'
+import {getStringDate} from '../util/getStringDate'
 const Diary = () => {
-  const params = useParams(); // URL의 매개변수를 가져옴
-  console.log(params); // { id: 'URL에서 전달된 값' }
+    const {id} = useParams()
+    const nav = useNavigate()
+    const curDiaryItem = useDiary(id)
 
-  return (
+    if(!curDiaryItem){
+      return <div>불러오는 중....</div>
+    }
+    const {createdDate,emotionId,content}= curDiaryItem
+    const title = getStringDate(new Date(createdDate))
+
+    return (
     <div>
-      {params.id}번 페이지
+      <Header 
+      leftChild={<Button text={"< 뒤로가기"}  onClick={()=>nav(-1)}/>}
+      rightChild={<Button text={"수정하기"}
+      type="POSITIVE"
+      onClick={()=>nav(`/edit/${id}`)}/>}
+      title={title}
+      />
+    <Viewer emotionId={emotionId} content={content}/>
     </div>
-  );
-};
+  )
+}
 
-export default Diary;
+export default Diary

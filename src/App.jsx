@@ -10,8 +10,8 @@ import Header from './components/Header';
 import Button from './components/Button';
 import { createContext, useEffect, useReducer, useRef, useState } from 'react';
 
-export const DiaryStateContext=createContext()
-export const DiaryDispatchContext=createContext()
+export const DiaryStateContext = createContext()
+export const DiaryDispatchContext = createContext()
 
 const mockData = [
   {
@@ -116,14 +116,14 @@ function App() {
 
   return (
     <DiaryStateContext.Provider value={data}>
-      <DiaryDispatchContext.Provider value={{onCreate, onUpdate,onDelete}}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/new" element={<New />} />
-        <Route path="/edit/" element={<Edit />} />
-        <Route path="/diary" element={<Diary />} />
-        <Route path="*" element={<Notfound />} />
-      </Routes>
+      <DiaryDispatchContext.Provider value={{ onCreate, onUpdate, onDelete }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/new" element={<New />} />
+          <Route path="/edit/:id" element={<Edit />} />
+          <Route path="/diary/:id" element={<Diary />} />
+          <Route path="*" element={<Notfound />} />
+        </Routes>
       </DiaryDispatchContext.Provider>
     </DiaryStateContext.Provider>
   );
