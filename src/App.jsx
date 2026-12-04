@@ -5,7 +5,7 @@ import Home from './pages/Home';
 import New from './pages/New';
 import Edit from './pages/Edit';
 import Movie from './pages/Movie';
-import NotFound from './pages/NotFound';
+import NotFound from './pages/Notfound';
 
 export const MovieStateContext = createContext();
 export const MovieDispatchContext = createContext();

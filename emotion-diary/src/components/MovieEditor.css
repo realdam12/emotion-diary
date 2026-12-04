@@ -1,0 +1,10 @@
+.MovieEditor { display: grid; gap: 22px; padding-top: 24px; }
+.MovieEditor label { display: grid; gap: 8px; font-weight: 650; }
+.MovieEditor input, .MovieEditor select, .MovieEditor textarea { border: 1px solid #d9d9e8; border-radius: 8px; background: #f9fafc; padding: 12px; width: 100%; color: inherit; font-weight: 400; }
+.MovieEditor textarea { min-height: 150px; resize: vertical; }
+.MovieEditor fieldset { border: 0; padding: 0; margin: 0; }
+.MovieEditor legend { font-weight: 650; margin-bottom: 8px; }
+.stars { display: flex; gap: 6px; }
+.stars button { border: 0; background: transparent; font-size: 34px; color: #9a879e; padding: 0 4px; }
+.stars .selected { color: #c98200; }
+.editor-buttons { display: flex; justify-content: space-between; }

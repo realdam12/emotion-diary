@@ -1,11 +1,38 @@
-.App { max-width: 660px; min-height: 100vh; margin: 0 auto; background: white; padding: 28px 24px; box-shadow: 0 0 25px #31264b0d; }
-.brand { display: flex; flex-direction: column; gap: 5px; padding-bottom: 22px; border-bottom: 1px solid #e9e9f3; }
-.brand span { font-weight: 800; font-size: 28px; letter-spacing: -1px; }
-.brand small, .empty { color: #777184; }
-.empty { text-align: center; padding: 36px 0; }
-.rating { color: #c98200; letter-spacing: 2px; font-size: 19px; }
-.movie-detail { padding: 22px 0; }
-.detail-icon { display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 12px; padding: 30px; font-size: 44px; }
-.detail-icon small { font-size: 17px; }
-.movie-detail h2 { margin-top: 30px; font-size: 19px; }
-.review { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; background: #f5f3fa; border-radius: 10px; padding: 18px; }
+.App {
+  width: min(100%, 900px);
+  margin-inline: auto;
+  padding: clamp(22px, 5vw, 64px) clamp(16px, 4vw, 42px);
+  background: white;
+  min-height: 100vh;
+}
+.brand {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 18px 0;
+  border-bottom: 5px double var(--red);
+}
+.brand span {
+  color: var(--red);
+  font: italic 900 clamp(34px, 6vw, 64px)/1.08 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.brand small { font-size: 13px; font-weight: 650; }
+.empty { padding: 38px 12px; text-align: center; color: var(--muted); }
+.rating { color: var(--red); letter-spacing: 2px; font-size: 19px; }
+.movie-detail { padding: 26px 0; overflow-wrap: anywhere; }
+.detail-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px dashed var(--red);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 28px;
+}
+.detail-icon small { font: bold 16px Georgia, serif; }
+.movie-detail h1 { margin: 16px 0 6px; font-size: clamp(26px, 5vw, 40px); }
+.movie-detail h2 { margin: 28px 0 10px; font-size: 17px; }
+.review { margin: 0; border-top: 1px dashed var(--red); padding: 16px 0; line-height: 1.85; white-space: pre-wrap; }

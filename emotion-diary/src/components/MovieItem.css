@@ -1,0 +1,9 @@
+.MovieItem { display: flex; align-items: center; gap: 14px; padding: 17px 0; border-bottom: 1px solid #e9eaf3; }
+.MovieItem .img-section { border: 0; width: 82px; min-height: 82px; flex-shrink: 0; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #3b2828; }
+.img-section span { font-size: 32px; }
+.bg-1 { background: #dce5fa; }.bg-2 { background: #f8dce8; }.bg-3 { background: #fce2d2; }.bg-4 { background: #f9e9b6; }.bg-5 { background: #dcebdc; }
+.MovieItem .info-section { flex: 1; min-width: 0; border: 0; padding: 0; background: transparent; text-align: left; color: inherit; }
+.movie-title { font-size: 18px; font-weight: 750; overflow-wrap: anywhere; }
+.created-date { font-size: 13px; color: #717584; margin: 3px 0; }
+.content { font-size: 14px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+

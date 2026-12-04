@@ -1,4 +1,15 @@
-.Button { border: 0; background: #edeef3; color: #332d43; padding: 10px 15px; border-radius: 8px; white-space: nowrap; }
-.Button.POSITIVE { background: #8b0e0e; color: white; }
-.Button.NEGATIVE { background: #fce6e8; color: #a02b40; }
-.Button:hover { filter: brightness(.96); }
+.Button, .menu-bar select {
+  min-height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  padding: 7px 13px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.Button:hover { background: #edf2fa; }
+.Button.POSITIVE { color: #fff; background: var(--red); border-color: var(--red); }
+.Button.POSITIVE:hover { background: #951624; }
+.Button.NEGATIVE { border-color: var(--red); color: var(--red); }

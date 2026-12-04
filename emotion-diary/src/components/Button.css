@@ -1,0 +1,4 @@
+.Button { border: 0; background: #edeef3; color: #332d43; padding: 10px 15px; border-radius: 8px; white-space: nowrap; }
+.Button.POSITIVE { background: #8b0e0e; color: white; }
+.Button.NEGATIVE { background: #fce6e8; color: #a02b40; }
+.Button:hover { filter: brightness(.96); }

@@ -1,3 +1,13 @@
-.MovieList .menu-bar { display: flex; gap: 10px; margin: 20px 0 6px; }
-.MovieList .menu-bar select { border: 0; background: #edeef3; padding: 10px; border-radius: 8px; color: #432d2d; }
-.MovieList .menu-bar .Button { flex: 1; }
+.MovieList .menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 20px;
+}
+
+.MovieList .list-wrapper {
+    display: grid;
+    gap: 10px;
+    padding-block: 8px 24px;
+}

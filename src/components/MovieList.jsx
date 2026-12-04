@@ -10,6 +10,7 @@ const MovieList = ({ data }) => {
   const sortedData = [...data].sort((a, b) => {
     if (sortType === 'oldest') return a.createdDate - b.createdDate;
     if (sortType === 'rating') return b.rating - a.rating;
+    if (sortType === 'ratinglow') return a.rating - b.rating;
     return b.createdDate - a.createdDate;
   });
 
@@ -20,6 +21,7 @@ const MovieList = ({ data }) => {
           <option value="latest">최신순</option>
           <option value="oldest">오래된순</option>
           <option value="rating">별점 높은순</option>
+          <option value="ratinglow">별점 낮은순</option>
         </select>
         <Button text="+ 새 영화 기록" type="POSITIVE" onClick={() => nav('/new')} />
       </div>

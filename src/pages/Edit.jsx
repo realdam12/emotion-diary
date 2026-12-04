@@ -1,17 +1,17 @@
 import { useContext } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { MovieStateContext, MovieDispatchContext } from '../App';
+import { MovieDispatchContext } from '../App';
+import useMovie from '../hooks/useMovie';
 import Header from '../components/Header';
 import Button from '../components/Button';
 import MovieEditor from '../components/MovieEditor';
-import NotFound from './NotFound';
+import NotFound from './Notfound';
 
 const Edit = () => {
   const nav = useNavigate();
   const { id } = useParams();
-  const data = useContext(MovieStateContext);
   const { onUpdate, onDelete } = useContext(MovieDispatchContext);
-  const movie = data.find((item) => String(item.id) === id);
+  const movie = useMovie(id);
   if (!movie) return <NotFound />;
 
   const onSubmit = ({ createdDate, title, genreId, rating, content }) => {
