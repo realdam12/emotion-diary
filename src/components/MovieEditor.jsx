@@ -116,7 +116,7 @@ const MovieEditor = ({ initData, onSubmit, onCancel }) => {
 
       <div className="editor-buttons">
         <Button text="취소하기" onClick={onCancel} />
-        <button className="Button POSITIVE" type="submit">
+        <button className="Button DARK" type="submit">
           저장하기
         </button>
       </div>
