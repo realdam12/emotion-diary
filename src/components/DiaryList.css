@@ -14,3 +14,10 @@
 .DiaryList .menu-bar button{
     flex: 1;
 }
+
+.search{
+    width: 97%;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px var(--border) solid;
+}
