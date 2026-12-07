@@ -17,7 +17,7 @@ export default function Movie() {
       <Header
         title={getDateString(movie.createdDate)}
         leftChild={<Button text="< 뒤로" onClick={() => nav('/')} />}
-        rightChild={<Button text="수정" type="POSITIVE" onClick={() => nav(`/edit/${id}`)} />}
+        rightChild={<Button text="수정" type="DARK" onClick={() => nav(`/edit/${id}`)} />}
       />
       <MovieViewer movie={movie} />
     </div>

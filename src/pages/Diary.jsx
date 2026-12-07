@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 
 const Diary = () => {
   const params = useParams(); // URL의 매개변수를 가져옴
-  console.log(params); // { id: 'URL에서 전달된 값' }
+  console.log(params); 
 
   return (
     <div>

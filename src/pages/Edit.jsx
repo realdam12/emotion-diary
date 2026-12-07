@@ -25,7 +25,7 @@ const Edit = () => {
     }
   };
   return <div><Header title="영화 기록 수정" leftChild={<Button text="< 뒤로" onClick={() => nav('/')} />}
-    rightChild={<Button text="삭제" type="NEGATIVE" onClick={onClickDelete} />} />
+    rightChild={<Button text="삭제" type="DARK" onClick={onClickDelete} />} />
     <MovieEditor key={movie.id} initData={movie} onSubmit={onSubmit} onCancel={() => nav('/')} />
   </div>;
 };

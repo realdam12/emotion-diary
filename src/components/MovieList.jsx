@@ -27,7 +27,8 @@ const MovieList = ({ data }) => {
           <option value="rating">별점 높은순</option>
           <option value="ratinglow">별점 낮은순</option>
         </select>
-        <Button text="+ 새 영화 기록" type="POSITIVE" onClick={() => nav('/new')} />
+        
+        <Button text="+ 새 영화 기록" type="DARK" onClick={() => nav('/new')} />
       </div>
       <input className="movie-search" type="search" aria-label="기록 검색하기"
         placeholder="기록 검색하기" value={search}

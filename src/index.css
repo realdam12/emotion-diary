@@ -34,6 +34,7 @@
     --on-accent: var(--page);
     --focus: var(--ink);
     --selection: #383f61;
+    --redd: #b51f2b;
 }
 
 *,

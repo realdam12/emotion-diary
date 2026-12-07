@@ -47,14 +47,14 @@
 
 .stars button {
   border: 0;
-  background: var(--surface);
+  background: var(--page);
   padding: 3px;
   font-size: 31px;
   color: var(--muted);
 }
 
 .stars .selected {
-  color: var(--red);
+  color: var(--ink);
 }
 
 .editor-buttons {

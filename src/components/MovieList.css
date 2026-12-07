@@ -18,7 +18,7 @@
     padding: 10px 12px;
     border: none;
     border-bottom: 1px solid var(--muted);
-    background: var(--surface);
+    background: var(--page);
     color: var(--ink);
 }
 
