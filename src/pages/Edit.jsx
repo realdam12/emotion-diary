@@ -6,6 +6,7 @@ import Editor from '../components/Editor'
 import { DiaryStateContext, DiaryDispatchContext } from '../App'
 import { useState } from 'react'
 import useDiary from '../hooks/useDiary'
+import useTitle from '../hooks/useTitle'
 
 const Edit = () => {
   const { id } = useParams()
