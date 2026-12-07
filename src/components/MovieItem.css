@@ -4,7 +4,7 @@
   grid-template-columns: 44px 92px minmax(0, 1fr) auto;
   align-items: center;
   column-gap: clamp(12px, 2vw, 22px);
-  padding: 4px 18px 4px 4px;
+  padding: 5px 18px 5px 5px;
   border: 2px solid var(--red);
   border-radius: 8px;
   background: var(--surface);
@@ -80,14 +80,14 @@
 
 .movie-title {
   font-weight: 800;
-  font-size: clamp(18px, 3vw, 26px);
+  font-size: clamp(18px, 3vw, 24px);
   overflow-wrap: anywhere;
 }
 
 .created-date {
   color: var(--muted);
   font-size: 13px;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .content {
@@ -95,9 +95,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 14px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
-.rating{
-  color: var(--redd);
+:root[data-theme="dark"] .rating {
+    color: var(--redd);
 }

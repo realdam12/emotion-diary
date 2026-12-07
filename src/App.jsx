@@ -13,56 +13,68 @@ export const MovieDispatchContext = createContext();
 
 const now = new Date();
 const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-const mockData = [
-  { id: 1, createdDate: now.getTime(), title: '인터스텔라', genreId: 1, rating: 5, content: '우주와 가족에 대한 여운이 남는 영화' },
-  { id: 2, createdDate: firstDay, title: '라라랜드', genreId: 2, rating: 4, content: '음악과 영상미가 정말 좋았다.' },
-  { id: 3, createdDate: firstDay, title: '인셉션', genreId: 1, rating: 5, content: '다시 한번 보고 싶은 영화' },
-];
 
 const reducer = (state, action) => {
+  let nextState;
   switch (action.type) {
-    case 'INIT':
-      return action.data;
-    case 'CREATE':
-      return [action.data, ...state];
-    case 'UPDATE':
-      return state.map((item) => String(item.id) === String(action.data.id) ? action.data : item);
-    case 'DELETE':
-      return state.filter((item) => String(item.id) !== String(action.data.id));
-    default:
-      return state;
+    case "INIT":
+      return action.data
+    case "CREATE":
+      nextState = [action.data, ...state]
+      break;
+    case "UPDATE":
+      nextState = state.map((item) =>
+        String(item.id) == String(action.data.id) ?
+          action.data : item
+      )
+      break;
+    case "DELETE":
+      nextState = state.filter(
+        (item) => String(item.id) !== String(action.id)
+      )
+      break;
+
+    default: return state
   }
-};
+  localStorage.setItem("movie",JSON.stringify(nextState))
+  return nextState
+}
+
 
 function App() {
   const [data, dispatch] = useReducer(reducer, []);
   const idRef = useRef(4);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
 
-  useEffect(() => {
-    let initialData = mockData;
-    try {
-      const saved = localStorage.getItem('movie-log-data');
-      if (saved !== null) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) initialData = parsed;
-      }
-    } catch (error) {
-      console.warn('저장된 데이터를 불러오지 못했습니다.', error);
-    }
-    idRef.current = Math.max(0, ...initialData.map((item) => item.id)) + 1;
-    dispatch({ type: 'INIT', data: initialData });
-    setIsDataLoaded(true);
-  }, []);
+    useEffect(() => {
+    const storedData = localStorage.getItem('movie')
 
-  useEffect(() => {
-    if (!isDataLoaded) return;
-    try {
-      localStorage.setItem('movie-log-data', JSON.stringify(data));
-    } catch (error) {
-      console.warn('영화 기록을 저장하지 못했습니다.', error);
+    if (!storedData) {
+      localStorage.setItem('movie', JSON.stringify([]))
+      setIsDataLoaded(true)
+      return
     }
-  }, [data, isDataLoaded]);
+    const parsedData = JSON.parse(storedData)
+    if (!Array.isArray(parsedData)) {
+      setIsDataLoaded(false)
+      true
+    }
+    let maxId = 0
+    parsedData.forEach((item) => {
+      if (Number(item.id) > maxId) {
+        maxId = Number(item.id)
+      }
+    })
+    idRef.current = maxId + 1;
+
+
+
+    dispatch({
+      type: "INIT",
+      data: parsedData
+    })
+    setIsDataLoaded(true)
+  }, [])
 
   const onCreate = (createdDate, title, genreId, rating, content) => {
     dispatch({ type: 'CREATE', data: { id: idRef.current++, createdDate, title, genreId, rating, content } });

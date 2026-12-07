@@ -31,7 +31,12 @@
 }
 
 .Button.DARK {
-    color: var(--ink);
+    color: var(--white);
     background: var(--red);
     border-color: var(--red);
+}
+
+
+:root[data-theme="dark"] .Button.DARK {
+    color: var(--ink);
 }

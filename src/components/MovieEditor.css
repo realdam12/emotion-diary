@@ -13,7 +13,7 @@
   font-weight: 700;
 }
 
-.MovieEditor :is(input, select, textarea) {
+.MovieEditor :is(input:not([type="radio"]), textarea) {
   min-width: 0;
   width: 100%;
   border: 1px solid #8996aa;
@@ -41,6 +41,61 @@
   font-weight: 700;
 }
 
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.genre-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.genre-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.genre-face {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 100px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+.genre-icon {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.genre-option:hover .genre-face {
+  background: var(--hover);
+}
+
+.genre-option input:checked + .genre-face {
+  border-color: var(--ink);
+  background: var(--hover);
+}
+
+.genre-option input:checked + .genre-face::after {
+  content: "✓";
+  position: absolute;
+  top: 5px;
+  right: 9px;
+}
+
+.genre-option input:focus-visible + .genre-face {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .stars {
   display: flex;
 }
@@ -54,7 +109,11 @@
 }
 
 .stars .selected {
-  color: var(--ink);
+  color: var(--red);
+}
+
+:root[data-theme="dark"] .stars .selected {
+    color: var(--ink);
 }
 
 .editor-buttons {
