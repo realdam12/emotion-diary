@@ -7,7 +7,11 @@ import Button from './Button';
 const MovieList = ({ data }) => {
   const nav = useNavigate();
   const [sortType, setSortType] = useState('latest');
-  const sortedData = [...data].sort((a, b) => {
+  const [search, setSearch] = useState('');
+  const query = search.trim().toLowerCase();
+  const sortedData = data.filter(({ title, content }) =>
+    [title, content].some(text => (text ?? '').toLowerCase().includes(query))
+  ).sort((a, b) => {
     if (sortType === 'oldest') return a.createdDate - b.createdDate;
     if (sortType === 'rating') return b.rating - a.rating;
     if (sortType === 'ratinglow') return a.rating - b.rating;
@@ -25,8 +29,11 @@ const MovieList = ({ data }) => {
         </select>
         <Button text="+ 새 영화 기록" type="POSITIVE" onClick={() => nav('/new')} />
       </div>
+      <input className="movie-search" type="search" aria-label="기록 검색하기"
+        placeholder="기록 검색하기" value={search}
+        onChange={event => setSearch(event.target.value)} />
       <div className="list-wrapper">
-        {sortedData.length === 0 && <p className="empty">이번 달에 기록한 영화가 없습니다.</p>}
+        {sortedData.length === 0 && <p className="empty">{query ? '일치하는 영화 기록이 없습니다.' : '이번 달에 기록한 영화가 없습니다.'}</p>}
         {sortedData.map((item) => <MovieItem key={item.id} {...item} />)}
       </div>
     </div>

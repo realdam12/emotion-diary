@@ -11,3 +11,17 @@
     gap: 10px;
     padding-block: 8px 24px;
 }
+
+.movie-search {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid var(--muted);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.movie-search::placeholder {
+    color: var(--muted);
+}

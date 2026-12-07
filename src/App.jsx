@@ -1,6 +1,7 @@
 import './App.css';
 import { Routes, Route } from 'react-router-dom';
 import { createContext, useEffect, useReducer, useRef, useState } from 'react';
+import ThemeToggle from './components/ThemeToggle';
 import Home from './pages/Home';
 import New from './pages/New';
 import Edit from './pages/Edit';
@@ -81,7 +82,7 @@ function App() {
     <MovieStateContext.Provider value={data}>
       <MovieDispatchContext.Provider value={{ onCreate, onUpdate, onDelete }}>
         <div className="App">
-          <div className="brand"><span>🎬 MovieLog</span><small>나만의 영화와 감상평을 기록하는 공간</small></div>
+          <div className="brand"><span>🎬 MovieLog</span><small>나만의 영화와 감상평을 기록하는 공간</small><ThemeToggle /></div>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/new" element={<New />} />

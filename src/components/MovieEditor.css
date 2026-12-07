@@ -1,19 +1,66 @@
-.MovieEditor { max-width: 680px; margin: auto; padding: 24px 0; display: grid; gap: 20px; }
-.MovieEditor label { display: grid; gap: 8px; font-size: 15px; font-weight: 700; }
+.MovieEditor {
+  max-width: 680px;
+  margin: auto;
+  padding: 24px 0;
+  display: grid;
+  gap: 20px;
+}
+
+.MovieEditor label {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .MovieEditor :is(input, select, textarea) {
   min-width: 0;
   width: 100%;
   border: 1px solid #8996aa;
   border-radius: 5px;
   padding: 11px 12px;
-  background: white;
+  background: var(--surface);
   font-size: 16px;
   font-weight: 400;
 }
-.MovieEditor textarea { resize: vertical; min-height: 140px; line-height: 1.65; }
-.MovieEditor fieldset { padding: 0; margin: 0; border: 0; }
-.MovieEditor legend { padding: 0; font-weight: 700; }
-.stars { display: flex; }
-.stars button { border: 0; background: white; padding: 3px; font-size: 31px; color: var(--muted); }
-.stars .selected { color: var(--red); }
-.editor-buttons { display: flex; justify-content: space-between; gap: 8px; padding-top: 18px; border-top: 1px dashed var(--red); }
+
+.MovieEditor textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.65;
+}
+
+.MovieEditor fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.MovieEditor legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.stars {
+  display: flex;
+}
+
+.stars button {
+  border: 0;
+  background: var(--surface);
+  padding: 3px;
+  font-size: 31px;
+  color: var(--muted);
+}
+
+.stars .selected {
+  color: var(--red);
+}
+
+.editor-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--red);
+}

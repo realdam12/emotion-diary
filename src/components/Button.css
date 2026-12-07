@@ -3,13 +3,13 @@
   border: 1px solid var(--ink);
   border-radius: 5px;
   padding: 7px 13px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
-.Button:hover { background: #edf2fa; }
-.Button.POSITIVE { color: #fff; background: var(--red); border-color: var(--red); }
-.Button.POSITIVE:hover { background: #951624; }
+.Button:hover { background: var(--hover); }
+.Button.POSITIVE { color: var(--on-accent); background: var(--red); border-color: var(--red); }
+.Button.POSITIVE:hover { background: var(--accent-hover); }
 .Button.NEGATIVE { border-color: var(--red); color: var(--red); }
